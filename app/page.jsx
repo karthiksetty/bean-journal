@@ -4,6 +4,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./lib/supabase-config";
 import HowBuilt from "./lib/HowBuilt";
 import ProcessChip from "./lib/ProcessChip";
 import Arrow from "./lib/Arrow";
+import { GALLERY } from "./lib/gallery";
 
 export const dynamic = "force-dynamic";
 
@@ -160,6 +161,11 @@ const css = `
   .pp-foot-links { display: flex; justify-content: flex-end; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-top: 40px; }
   .pp-foot-links .pp-home { margin-right: auto; }
   .pp .pp-foot-links a { font: 500 12px 'DM Mono', monospace; letter-spacing: .06em; text-decoration: underline; text-underline-offset: 4px; }
+  .pp-shot { flex: 0 0 min(80vw, 320px); scroll-snap-align: start; scroll-margin-left: 20px; margin: 0; background: #F3ECDD; border: 10px solid #161210; box-shadow: 0 18px 36px rgba(22,18,16,.2); display: flex; flex-direction: column; }
+  .pp-shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: #D8CDB8; }
+  .pp-shot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 12px; border-top: 3px solid #161210; }
+  .pp-shot figcaption b { min-width: 0; font: 400 19px/1 var(--tf); letter-spacing: .05em; text-transform: uppercase; }
+  .pp-shot figcaption span { white-space: nowrap; font-size: 10px; }
   .pp-empty { padding: 60px 0; text-align: center; font: 400 clamp(26px, 4vw, 44px)/1 var(--tf); letter-spacing: .04em; text-transform: uppercase; }
 
   @media (max-width: 760px) {
@@ -206,6 +212,20 @@ export default async function PublicPage() {
                 </section>
               ))}
             </>
+          )}
+          {GALLERY.length > 0 && (
+            <section>
+              <div className="pp-section"><h2>Out and about</h2><div />{GALLERY.length > 3 && <span className="pp-mono">Scroll →</span>}</div>
+              <p className="pp-section-sub pp-mono">Sketches from my coffee trips</p>
+              <div className="pp-row">
+                {GALLERY.map(shot => (
+                  <figure key={shot.src} className="pp-shot">
+                    <img src={shot.src} alt={shot.alt} width="960" height="1280" loading="lazy" decoding="async" />
+                    <figcaption><b>{shot.place}</b><span className="pp-mono">{[shot.city, shot.date].filter(Boolean).join(" · ")}</span></figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
           )}
           <div className="pp-foot-links"><a className="pp-home" href="https://setty.in">setty.in</a><a href="/collection">My collection</a><HowBuilt /></div>
         </div>
