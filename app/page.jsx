@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { FAM, TAG_DOTS, processFamily } from "./lib/poster";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./lib/supabase-config";
@@ -104,6 +105,24 @@ function Card({ cup }) {
   );
 }
 
+function Gallery() {
+  if (!GALLERY.length) return null;
+  return (
+    <section>
+      <div className="pp-section"><h2>Out and about</h2><div />{GALLERY.length > 3 && <span className="pp-mono">Scroll →</span>}</div>
+      <p className="pp-section-sub pp-mono">Sketches from my coffee trips</p>
+      <div className="pp-row">
+        {GALLERY.map(shot => (
+          <figure key={shot.src} className="pp-shot">
+            <img src={shot.src} alt={shot.alt} width="960" height="1280" loading="lazy" decoding="async" />
+            <figcaption><b>{shot.place}</b><span className="pp-mono">{[shot.city, shot.date].filter(Boolean).join(" · ")}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 const css = `
   @import url('https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -181,6 +200,8 @@ export default async function PublicPage() {
     { title: "At cafés", sub: "Coffees I've had out", cups: rest.filter(cup => cup.place === "cafe") },
     { title: "At home", sub: "Beans I've brewed at home", cups: rest.filter(cup => cup.place !== "cafe") },
   ].filter(row => row.cups.length > 0);
+  // The gallery sits right after the café row (or the first row, if there are no café cups yet).
+  const galleryAfter = rows.find(row => row.title === "At cafés") || rows[0];
 
   return (
     <>
@@ -203,30 +224,20 @@ export default async function PublicPage() {
               </a>
               <p className="pp-lede">The coffees I'm drinking, one cup at a time.</p>
               {rows.map(row => (
-                <section key={row.title}>
-                  <div className="pp-section"><h2>{row.title}</h2><div />{row.cups.length > 4 && <span className="pp-mono">Scroll →</span>}</div>
-                  <p className="pp-section-sub pp-mono">{row.sub}</p>
-                  <div className="pp-row">
-                    {row.cups.map(cup => <Card key={`${cup.cafe_name || ""}-${cup.coffee_name}`} cup={cup} />)}
-                  </div>
-                </section>
+                <Fragment key={row.title}>
+                  <section>
+                    <div className="pp-section"><h2>{row.title}</h2><div />{row.cups.length > 4 && <span className="pp-mono">Scroll →</span>}</div>
+                    <p className="pp-section-sub pp-mono">{row.sub}</p>
+                    <div className="pp-row">
+                      {row.cups.map(cup => <Card key={`${cup.cafe_name || ""}-${cup.coffee_name}`} cup={cup} />)}
+                    </div>
+                  </section>
+                  {row === galleryAfter && <Gallery />}
+                </Fragment>
               ))}
             </>
           )}
-          {GALLERY.length > 0 && (
-            <section>
-              <div className="pp-section"><h2>Out and about</h2><div />{GALLERY.length > 3 && <span className="pp-mono">Scroll →</span>}</div>
-              <p className="pp-section-sub pp-mono">Sketches from my coffee trips</p>
-              <div className="pp-row">
-                {GALLERY.map(shot => (
-                  <figure key={shot.src} className="pp-shot">
-                    <img src={shot.src} alt={shot.alt} width="960" height="1280" loading="lazy" decoding="async" />
-                    <figcaption><b>{shot.place}</b><span className="pp-mono">{[shot.city, shot.date].filter(Boolean).join(" · ")}</span></figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          )}
+          {!galleryAfter && <Gallery />}
           <div className="pp-foot-links"><a className="pp-home" href="https://setty.in">setty.in</a><a href="/collection">My collection</a><HowBuilt /></div>
         </div>
       </div>
