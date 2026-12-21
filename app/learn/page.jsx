@@ -2,10 +2,12 @@ import { FAM } from "../lib/poster";
 import { PROCESS_INFO, PROCESS_ORDER } from "../lib/learn";
 import HowBuilt from "../lib/HowBuilt";
 import Arrow from "../lib/Arrow";
+import Cup from "../lib/Cup";
+import VarietyGuide from "./VarietyGuide";
 
 export const metadata = {
   title: "Pour-over, explained · Setty's Bean Journal",
-  description: "What a pour-over is, how to brew one, and how to read the roast and process on a bag of coffee beans.",
+  description: "What a pour-over is, how to brew one, and how to read the roast, process, variety and origin on a bag of coffee beans.",
 };
 
 const STEPS = [
@@ -128,15 +130,6 @@ function Machine() {
   );
 }
 
-function Cup({ tile, cof }) {
-  return (
-    <div className="pe-tile" style={{ background: tile }}>
-      <div className="pe-tile-shadow" />
-      <div className="pe-cup"><div style={{ background: `radial-gradient(circle at 42% 38%,${cof[0]} 0 22%,${cof[1]} 75%)` }} /></div>
-    </div>
-  );
-}
-
 export default function LearnPage() {
   return (
     <div className="pe">
@@ -151,6 +144,8 @@ export default function LearnPage() {
           <a href="#brew">How to brew</a>
           <a href="#roasts">Roasts</a>
           <a href="#processes">Processes</a>
+          <a href="#varieties">Varieties</a>
+          <a href="#map">Where it grows</a>
         </nav>
 
         <section className="pe-panel" id="what">
@@ -243,6 +238,8 @@ export default function LearnPage() {
             ))}
           </div>
         </section>
+
+        <VarietyGuide />
 
         <div className="pe-foot"><a href="/">← Back to the journal</a><HowBuilt /></div>
       </div>
