@@ -74,6 +74,7 @@ function Hero({ cup }) {
         <div className="pp-hero-fields">
           {cup.roaster && <div className="pp-field"><span className="pp-label">ROASTER</span><b>{cup.roaster}</b></div>}
           {cup.origin?.length > 0 && <div className="pp-field"><span className="pp-label">ORIGIN</span><span>{cup.origin.join(" · ")}</span></div>}
+          {cup.variety?.length > 0 && <div className="pp-field"><span className="pp-label">VARIETY</span><span>{cup.variety.join(" · ")}</span></div>}
           {cup.process && <div className="pp-field"><span className="pp-label">PROCESS</span><span>{cup.process}</span></div>}
           <Flavours cup={cup} />
         </div>
@@ -98,6 +99,7 @@ function Card({ cup }) {
       <div className="pp-info">
         {cup.roaster && <div className="pp-field"><span className="pp-label">ROASTER</span><b>{cup.roaster}</b></div>}
         {cup.origin?.length > 0 && <div className="pp-field"><span className="pp-label">ORIGIN</span><span>{cup.origin.join(" · ")}</span></div>}
+        {cup.variety?.length > 0 && <div className="pp-field"><span className="pp-label">VARIETY</span><span>{cup.variety.join(" · ")}</span></div>}
         <Flavours cup={cup} />
       </div>
       <div className="pp-foot">{dayLabel(cup.drunk_at)}</div>
